@@ -31,10 +31,10 @@ export const conference = {
     /** How to pay (UPI ID, bank account…), shown in the payment email and on the payment page. Empty: payment emails can't be sent. */
     paymentInstructions: [
         "Bank transfer (NEFT, IMPS or RTGS)",
-        "Bank: State Bank of India",
-        "Branch: P.B. No. 1, Chowrasia Complex, Simaria Chowk, Satna",
-        "Account number: 00000042960170002",
-        "IFSC: SBIN0000474",
+"Account holder name: Ayush Shukla",
+"Bank: ICICI Bank",
+"Account number: 347201503042",
+"IFSC: ICIC0003472",
     ].join("\n") as string,
     /** ISO date payment is due by, or null for no stated date. */
     paymentDueBy: null as string | null,

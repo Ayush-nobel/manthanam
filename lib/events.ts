@@ -1,3 +1,4 @@
+import { conference } from "./conference";
 import type { StaticImageData } from "next/image";
 import iysLogo from "@/public/events/iys-2026-logo.png";
 import p01 from "@/public/events/impact-stir-26/01.jpg";
@@ -26,7 +27,7 @@ export interface EventPhoto {
 
 export interface UpcomingEvent {
     title: string;
-    date: string; // ISO date
+    date: string | null; // null while postponed
     previousDate?: string; // ISO date, if rescheduled
     place: string;
     /** Event logo with a transparent background; only for light backgrounds. */
@@ -52,12 +53,11 @@ export interface PastEvent {
 export const upcoming: UpcomingEvent[] = [
     {
         title: "International Youth Summit 2026",
-        date: "2026-12-19",
-        previousDate: "2026-11-03",
+        date: null,
         place: "New Delhi",
         logo: iysLogo,
         logoAlt: "International Youth Summit 2026 logo",
-        body: "Organised by Manthanam. The conference was first planned for 3 November and now takes place on 19 December 2026.",
+        body: conference.postponementNotice,
     },
 ];
 

@@ -75,6 +75,22 @@ function list<T>(v: unknown, map: (x: Record<string, unknown>) => T | null, max:
     return out;
 }
 
+// A saved copy of an old default should pick up the new reservation guidance.
+const previousFaqAnswers = new Set([
+    "On 19 December 2026 in New Delhi. It was first planned for 3 November. We will announce the venue on this page and email everyone who has registered.",
+    "Not yet. Submitting the form records your registration, and you get a registration number on screen and by email. Your place is confirmed once payment is received; payment details follow by 25 November 2026.",
+    "You don't pay on this website. We will email payment details to everyone registered by 25 November 2026. Manthanam will never ask you for card details, UPI PINs or passwords by email or phone.",
+    "Registration is open to young people, including school students. If you are under 18 on the day of the conference, a parent or legal guardian must give consent in the form, and we will contact them to confirm before your place is confirmed.",
+]);
+
+function parseFaq(row: Record<string, unknown>): Faq | null {
+    const q = str(row.q, 200);
+    const a = str(row.a, 1500);
+    if (!q || !a) return null;
+    if (previousFaqAnswers.has(a)) return FAQS.find((faq) => faq.q === q) ?? { q, a };
+    return { q, a };
+}
+
 /** Turns whatever is stored into a valid ConferenceContent, falling back to the defaults field by field. */
 export function parseConference(raw: unknown): ConferenceContent {
     if (!raw || typeof raw !== "object") return CONFERENCE_DEFAULTS;
@@ -109,7 +125,7 @@ export function parseConference(raw: unknown): ConferenceContent {
             "agenda" in r
                 ? list(r.agenda, (a) => (str(a.title, 160) ? { time: str(a.time, 20), title: str(a.title, 160), ...(str(a.detail, 300) ? { detail: str(a.detail, 300) } : {}) } : null), 40)
                 : d.agenda,
-        faqs: "faqs" in r ? list(r.faqs, (f) => (str(f.q, 200) && str(f.a, 1500) ? { q: str(f.q, 200), a: str(f.a, 1500) } : null), 30) : d.faqs,
+        faqs: "faqs" in r ? list(r.faqs, parseFaq, 30) : d.faqs,
     };
 }
 

@@ -15,6 +15,8 @@ export interface FeeRow {
 
 export const conference = {
     title: "International Youth Summit 2026",
+    postponementNotice: "The summit has been postponed. We’ll announce the new dates after reviewing delegates’ exam schedules.",
+    reservationFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfllg1Ehx7zuN89F2oSBw3rstMuU-IoLSyCMez4tycmR6QbzA/viewform",
     shortTitle: "International Youth Summit",
     /** Registration reference prefix, e.g. IYS26-7KQ3XM. */
     refPrefix: "IYS26",
@@ -127,11 +129,11 @@ export const HEARD_FROM = [
 export const FAQS: { q: string; a: string }[] = [
     {
         q: "Who can register?",
-        a: "Registration is open to young people, including school students. If you are under 18 on the day of the conference, a parent or legal guardian must give consent in the form, and we will contact them to confirm before your place is confirmed.",
+        a: "Young people, including school students, can request a seat. Delegates under 18 need consent from a parent or legal guardian.",
     },
     {
         q: "Is my place confirmed when I submit the form?",
-        a: "Not yet. Submitting the form records your registration, and you get a registration number on screen and by email. Your place is confirmed once payment is received; payment details follow by 25 November 2026.",
+        a: "Use the Google Form to request a seat or carry forward a paid registration. If you have already paid, you do not need to pay again.",
     },
     {
         q: "How much does it cost, and what does that include?",
@@ -139,7 +141,7 @@ export const FAQS: { q: string; a: string }[] = [
     },
     {
         q: "How do I pay?",
-        a: "You don't pay on this website. We will email payment details to everyone registered by 25 November 2026. Manthanam will never ask you for card details, UPI PINs or passwords by email or phone.",
+        a: "Use the reservation form to register your interest. Payment details are shared separately.",
     },
     {
         q: "Can I cancel?",
@@ -147,7 +149,7 @@ export const FAQS: { q: string; a: string }[] = [
     },
     {
         q: "When and where is it?",
-        a: "On 19 December 2026 in New Delhi. It was first planned for 3 November. We will announce the venue on this page and email everyone who has registered.",
+        a: `New Delhi. ${conference.postponementNotice}`,
     },
     {
         q: "I made a mistake in my form.",

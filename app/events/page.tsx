@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
     title: "Events — Manthanam",
     description:
-        "Manthanam's events: the International Youth Summit 2026 in New Delhi on 19 December, and photographs from Impact Stir 26, its official pre-event.",
+        "Manthanam's events: the International Youth Summit 2026 in New Delhi (postponed), and photographs from Impact Stir 26, its official pre-event.",
     alternates: { canonical: "/events" },
 };
 
@@ -45,7 +45,7 @@ export default function EventsPage() {
                                             {e.logo && <Image src={e.logo} alt={e.logoAlt ?? `${e.title} logo`} sizes="10rem" className="mb-6 h-auto w-28 sm:w-36" />}
                                             <p className="text-base italic text-signal">Coming up</p>
                                             <p className="mt-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-[650] leading-[1.05] text-ink [font-stretch:118%]">
-                                                <time dateTime={e.date}>{formatDate(e.date)}</time>
+                                                {e.date ? <time dateTime={e.date}>{formatDate(e.date)}</time> : "Postponed"}
                                             </p>
                                             <p className="mt-1 text-base text-muted-ink">{e.place}</p>
                                         </div>
@@ -58,7 +58,7 @@ export default function EventsPage() {
                                                 href="/register"
                                                 className="mt-7 inline-flex min-h-12 items-center bg-ink px-7 py-3 font-display text-base font-semibold text-paper [font-stretch:112%] transition-colors hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                                             >
-                                                Register for the conference
+                                                Summit details and seat reservations
                                             </Link>
                                         </div>
                                     </article>
@@ -103,7 +103,7 @@ export default function EventsPage() {
                     "@graph": upcoming.map((e) => ({
                         "@type": "Event",
                         name: e.title,
-                        startDate: e.date,
+                        ...(e.date ? { startDate: e.date } : { eventStatus: "https://schema.org/EventPostponed" }),
                         ...(e.previousDate ? { previousStartDate: e.previousDate, eventStatus: "https://schema.org/EventRescheduled" } : {}),
                         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
                         location: { "@type": "Place", name: e.place, address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" } },

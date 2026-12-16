@@ -17,7 +17,7 @@ const control =
 
 /**
  * Photo grid (in reading order: the spans in lib/events.ts are arranged so rows fill without
- * reordering, so the grid order matches the "n of 16" order in the enlarged view); each photo opens an enlarged view in a native <dialog> (focus is trapped and
+ * reordering, so the grid order matches the photo order in the enlarged view); each photo opens an enlarged view in a native <dialog> (focus is trapped and
  * restored by the browser, Esc closes). ←/→ move between photos; swipe works on touch.
  */
 export default function EventGallery({ photos, title }: { photos: EventPhoto[]; title: string }) {
@@ -53,7 +53,7 @@ export default function EventGallery({ photos, title }: { photos: EventPhoto[]; 
 
     return (
         <>
-            <ul className="grid auto-rows-[9.5rem] grid-cols-2 gap-2 sm:auto-rows-[12rem] md:grid-cols-4 lg:auto-rows-[14rem] lg:gap-3">
+            <ul className="grid auto-rows-[9.5rem] grid-cols-2 grid-rows-[repeat(2,28vw)] gap-2 sm:auto-rows-[12rem] md:grid-cols-4 md:grid-rows-[repeat(2,min(13.5vw,11.5rem))] lg:auto-rows-[14rem] lg:gap-3">
                 {photos.map((p, i) => (
                     <li key={i} className={SPAN[p.span ?? "none"]}>
                         <button

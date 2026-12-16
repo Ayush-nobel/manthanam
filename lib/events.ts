@@ -1,7 +1,6 @@
 import { conference } from "./conference";
 import type { StaticImageData } from "next/image";
 import iysLogo from "@/public/events/iys-2026-logo.png";
-import p01 from "@/public/events/impact-stir-26/01.jpg";
 import p02 from "@/public/events/impact-stir-26/02.jpg";
 import p03 from "@/public/events/impact-stir-26/03.jpg";
 import p04 from "@/public/events/impact-stir-26/04.jpg";
@@ -71,7 +70,7 @@ export const past: PastEvent[] = [
         body: "Manthanam and HELPSTiR co-hosted Impact Stir 26, the official pre-event of the International Youth Summit 2026. The day opened with the lighting of the lamp and ran through a panel discussion, a publication release, and a courtyard of stalls, crafts and conversation.",
         credit: "Photographs: HELPSTiR",
         photos: [
-            { src: p01, alt: "Panellists in conversation on stage", span: "lead" },
+            { src: p14, alt: "The Manthanam team between sessions at Impact Stir 26", span: "lead" },
             { src: p02, alt: "Volunteers arrange marigold petals around the lamp before the opening", span: "tall" },
             { src: p03, alt: "Two guests talk in the auditorium after a session" },
             { src: p04, alt: "Two guests in the audience follow the discussion" },
@@ -82,10 +81,9 @@ export const past: PastEvent[] = [
             { src: p09, alt: "Hand-printed postcards laid out with a handwritten sign: postcards for sale" },
             { src: p10, alt: "Two students paint on a mat in the courtyard" },
             { src: p11, alt: "Visitors browse a stall in the courtyard" },
-            { src: p12, alt: "Guests watch from the side of the auditorium" },
-            { src: p13, alt: "Students talk in the courtyard between the stalls", span: "wide" },
-            { src: p14, alt: "Members of the Manthanam team talk at the backdrop between sessions" },
             { src: p15, alt: "Registration at the start of the day" },
+            { src: p12, alt: "Guests watch from the side of the auditorium", span: "wide" },
+            { src: p13, alt: "Students talk in the courtyard between the stalls", span: "wide" },
         ],
     },
 ];

@@ -55,6 +55,18 @@ export const messages: Message[] = [
     verified: true,
   },
   {
+    slug: "bhatia",
+    name: "H.E. Dinesh Bhatia",
+    title: "Ambassador of India to Brazil",
+    quote: [
+      'I am happy to learn that Manthanam is organising the International Youth Summit (IYS) in New Delhi. It is heartening to note that a large number of youth delegates will deliberate under the theme "From Strength to Strength: Youth Shaping the Future."',
+      "I have no doubt that the participation of youth in international relations discourse would be useful in enriching it through infusion of fresh ideas. At the same time, it would provide broader perspective to the youth of today to prepare better for their own future and become part of global discourse.",
+      "I would encourage Manthanam to explore and delve into new concepts keeping particularly in mind the technological advancements impacting the traditional settings of human lives.",
+      "I wish IYS 2026 all success.",
+    ].join("\n\n"),
+    verified: true,
+  },
+  {
     slug: "khatua",
     photoFocus: "45% 34%",
     photoZoom: 1.4,

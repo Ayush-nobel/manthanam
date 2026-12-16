@@ -28,7 +28,7 @@ const control =
  * One message at a time. Slides are stacked in a single grid cell, so the panel is always
  * as tall as the longest message and never jumps; only transform and opacity animate.
  *
- * Auto-advances every 8s. Pauses on hover, keyboard focus, touch, when scrolled off-screen
+ * Allows extra reading time for long messages. Pauses on hover, keyboard focus, touch, when scrolled off-screen
  * or the tab is hidden, and via the visible pause button. Never autoplays (and never
  * animates) for prefers-reduced-motion. Arrows, dots, swipe and ←/→ keys move manually.
  */
@@ -85,9 +85,9 @@ export default function MessagesCarousel({ cards }: { cards: MessageCard[] }) {
 
     useEffect(() => {
         if (!playing) return;
-        const t = window.setTimeout(next, INTERVAL_MS);
+        const t = window.setTimeout(next, cards[index]?.quote.length > 600 ? 45000 : INTERVAL_MS);
         return () => window.clearTimeout(t);
-    }, [playing, index, next]);
+    }, [playing, index, next, cards]);
 
     const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
         if (e.key === "ArrowRight") {
@@ -165,9 +165,11 @@ export default function MessagesCarousel({ cards }: { cards: MessageCard[] }) {
                                 )}
                                 <blockquote
                                     lang={c.lang}
-                                    className={`text-ink ${c.lang === "hi" ? "font-devanagari text-xl leading-[1.85] sm:text-2xl" : "text-[1.3125rem] leading-[1.55] sm:text-[1.5rem] sm:leading-[1.55]"}`}
+                                    className={`text-ink ${c.slug === "bhatia" ? "text-base leading-relaxed sm:text-lg" : c.lang === "hi" ? "font-devanagari text-xl leading-[1.85] sm:text-2xl" : "text-[1.3125rem] leading-[1.55] sm:text-[1.5rem] sm:leading-[1.55]"}`}
                                 >
-                                    <p>{c.quote}</p>
+                                    {c.quote.split("\n\n").map((paragraph) => (
+                                        <p key={paragraph} className="mt-4 first:mt-0">{paragraph}</p>
+                                    ))}
                                 </blockquote>
                                 <figcaption className="mt-8 flex items-center gap-4 md:mt-10">
                                     <span className="md:hidden">
@@ -180,6 +182,12 @@ export default function MessagesCarousel({ cards }: { cards: MessageCard[] }) {
                                         {c.title && <span className="mt-1 block text-sm text-muted-ink sm:text-base">{c.title}</span>}
                                     </span>
                                 </figcaption>
+                                {c.slug === "bhatia" && (
+                                    <p className="mt-4 text-xs text-muted-ink">
+                                        <a className="underline" href="https://commons.wikimedia.org/wiki/File:Ambassador_Dinesh_Bhatia.jpg">Photo by Soledad Amarilla / Secretaría de Cultura de la Nación</a>
+                                        {" · "}<a className="underline" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Cropped for display
+                                    </p>
+                                )}
                             </div>
                         </figure>
                     );
